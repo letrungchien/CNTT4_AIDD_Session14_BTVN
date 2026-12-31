@@ -50,8 +50,8 @@ test('express orders: price, pickup date and input checks', async (t) => {
       assert.equal(list.find((order) => order.id === created.id).express, true);
     });
 
-    await t.test('saved total equals the preview formula for every 0.1 kg step', async () => {
-      for (let tenths = 1; tenths <= 120; tenths += 7) {
+    await t.test('saved total equals the preview formula for every 0.1 kg step up to 12 kg', async () => {
+      for (let tenths = 1; tenths <= 120; tenths++) {
         for (const express of [false, true]) {
           const weight = String(tenths / 10); // the form sends weight as text
           const {data} = await server.request('/api/orders', newOrder({service: 'wash_iron', weight, express}));
